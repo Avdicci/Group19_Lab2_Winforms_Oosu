@@ -52,9 +52,17 @@ namespace Group19_Lab2_Winforms_Oosu
 
             if (inloggadStudent != null)
             {
-                MessageBox.Show($"Välkommen tillbaka, {inloggadStudent.Namn}!");
+                // Om det är Admin -> öppna AdminFrm
+                if (inloggadStudent.Namn.ToLower() == "admin")
+                {
+                    MessageBox.Show("Välkommen, Administratör!");
+                    AdminFrm adminForm = new AdminFrm(_controller);
+                    adminForm.Show();
+                    this.Hide();
+                    return;
+                }
 
-                // Öppna Form2
+                MessageBox.Show($"Välkommen tillbaka, {inloggadStudent.Namn}!");
                 MenuFrm f2 = new MenuFrm(_controller, inloggadStudent);
                 f2.Show();
                 this.Hide();

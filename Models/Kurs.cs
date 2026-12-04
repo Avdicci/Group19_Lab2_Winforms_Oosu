@@ -16,7 +16,10 @@ namespace Group19_Lab2_Winforms_Oosu.Models
             KursId = kursId;
             KursNamn = kursNamn;
         }
-
+        public void UppdateraNamn(string nyttNamn)
+        {
+            KursNamn = nyttNamn;
+        }
         public override string ToString() => $"{KursId} - {KursNamn}";
     }
 }

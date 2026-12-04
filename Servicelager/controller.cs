@@ -154,5 +154,69 @@ namespace Group19_Lab2_Winforms_Oosu.Services
                 annonser.Remove(annons);
             }
         }
+
+        // --- ADMIN: KURSHANTERING ---
+        public bool LäggTillKurs(string kursId, string kursNamn, out string meddelande)
+        {
+            if (string.IsNullOrWhiteSpace(kursId) || string.IsNullOrWhiteSpace(kursNamn))
+            {
+                meddelande = "Fyll i både kurskod och kursnamn.";
+                return false;
+            }
+
+            foreach (Kurs k in kurser)
+            {
+                if (k.KursId.ToLower() == kursId.Trim().ToLower())
+                {
+                    meddelande = "En kurs med den kurskoden finns redan.";
+                    return false;
+                }
+            }
+
+            kurser.Add(new Kurs(kursId.Trim().ToUpper(), kursNamn.Trim()));
+            meddelande = "Kursen har lagts till!";
+            return true;
+        }
+
+        public bool UppdateraKurs(Kurs kurs, string nyttNamn, out string meddelande)
+        {
+            if (kurs == null)
+            {
+                meddelande = "Välj en kurs i listan först.";
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(nyttNamn))
+            {
+                meddelande = "Ange ett giltigt kursnamn.";
+                return false;
+            }
+
+            kurs.UppdateraNamn(nyttNamn.Trim());
+            meddelande = "Kursen har uppdaterats!";
+            return true;
+        }
+
+        public bool TaBortKurs(Kurs kurs, out string meddelande)
+        {
+            if (kurs == null)
+            {
+                meddelande = "Välj en kurs att ta bort.";
+                return false;
+            }
+
+            // Säkerhetskoll så man inte tar bort en kurs som har aktiva annonser
+            foreach (Annons a in annonser)
+            {
+                if (a.Kurs == kurs)
+                {
+                    meddelande = "Kan inte ta bort kursen eftersom det finns annonser kopplade till den.";
+                    return false;
+                }
+            }
+
+            kurser.Remove(kurs);
+            meddelande = "Kursen har tagits bort.";
+            return true;
+        }
     }
 }
