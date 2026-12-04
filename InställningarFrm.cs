@@ -14,23 +14,61 @@ namespace Group19_Lab2_Winforms_Oosu
 {
     public partial class InställningarFrm : Form
     {
-        public InställningarFrm()
-        {
-            InitializeComponent();
-        }
         private SystemController _controller;
         private Student _inloggadStudent;
 
-        // Här tar Form5 emot datan från Form1
         public InställningarFrm(SystemController controller, Student inloggadStudent)
         {
             InitializeComponent();
             _controller = controller;
             _inloggadStudent = inloggadStudent;
-        }
-        private void Form5_Load(object sender, EventArgs e)
-        {
 
+            FyllUppgifter();
+            UppdateraReservationsLista();
+        }
+
+        private void FyllUppgifter()
+        {
+            lblStudentId.Text = $"Student-ID: {_inloggadStudent.Id}";
+            txtNamn.Text = _inloggadStudent.Namn;
+            txtKontakt.Text = _inloggadStudent.KontaktInfo;
+        }
+
+        private void UppdateraReservationsLista()
+        {
+            listBoxReservationer.Items.Clear();
+            foreach (Affär affär in _controller.HämtaMinaReservationer(_inloggadStudent))
+            {
+                listBoxReservationer.Items.Add(affär);
+            }
+        }
+
+        // Spara ändrat namn / kontaktinfo
+        private void btnSpara_Click(object sender, EventArgs e)
+        {
+            bool lyckades = _controller.UppdateraStudentUppgifter(_inloggadStudent, txtNamn.Text, txtKontakt.Text, out string svar);
+            MessageBox.Show(svar);
+        }
+
+        // Avboka reservation
+        private void btnAvboka_Click(object sender, EventArgs e)
+        {
+            Affär valdAffär = listBoxReservationer.SelectedItem as Affär;
+            bool lyckades = _controller.AvbokaReservation(valdAffär, out string svar);
+            MessageBox.Show(svar);
+
+            if (lyckades)
+            {
+                UppdateraReservationsLista();
+            }
+        }
+
+        // Tillbaka till huvudmenyn
+        private void btnTillbaka_Click(object sender, EventArgs e)
+        {
+            MenuFrm meny = new MenuFrm(_controller, _inloggadStudent);
+            meny.Show();
+            this.Close();
         }
     }
 }

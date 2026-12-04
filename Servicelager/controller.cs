@@ -218,5 +218,54 @@ namespace Group19_Lab2_Winforms_Oosu.Services
             meddelande = "Kursen har tagits bort.";
             return true;
         }
+        // --- STUDENT: HANTERA KONTO & RESERVATIONER ---
+        public bool UppdateraStudentUppgifter(Student student, string nyttNamn, string nyKontaktInfo, out string meddelande)
+        {
+            if (string.IsNullOrWhiteSpace(nyttNamn))
+            {
+                meddelande = "Namnet får inte vara tomt.";
+                return false;
+            }
+
+            // Kontrollera att ingen annan student redan har det nya namnet
+            Student befintlig = HittaStudent(nyttNamn.Trim());
+            if (befintlig != null && befintlig != student)
+            {
+                meddelande = "Det namnet används redan av en annan användare.";
+                return false;
+            }
+
+            student.UppdateraUppgifter(nyttNamn.Trim(), nyKontaktInfo.Trim());
+            meddelande = "Dina uppgifter har uppdaterats!";
+            return true;
+        }
+
+        public List<Affär> HämtaMinaReservationer(Student köpare)
+        {
+            List<Affär> minaAffärer = new List<Affär>();
+            foreach (Affär a in affärer)
+            {
+                if (a.Köpare == köpare)
+                {
+                    minaAffärer.Add(a);
+                }
+            }
+            return minaAffärer;
+        }
+
+        public bool AvbokaReservation(Affär affär, out string meddelande)
+        {
+            if (affär == null)
+            {
+                meddelande = "Välj en reservation i listan först.";
+                return false;
+            }
+
+            // Återställ annonsens status till "Till salu" och ta bort affären
+            affär.Annons.UppdateraStatus("Till salu");
+            affärer.Remove(affär);
+            meddelande = $"Reservationen för '{affär.Annons.Titel}' har avbokats.";
+            return true;
+        }
     }
 }
