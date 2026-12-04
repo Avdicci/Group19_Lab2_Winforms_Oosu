@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Group19_Lab2_Winforms_Oosu
+namespace Group19_Lab2_Winforms_Oosu.Models
 {
     public abstract class Annons
     {
