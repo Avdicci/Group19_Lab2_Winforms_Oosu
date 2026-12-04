@@ -9,8 +9,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Lab2_Master\Models\Models.csproj" />
-    <ProjectReference Include="..\Lab2_Master\Servicelager\Servicelager.csproj" />
+    <Compile Remove="Models\**" />
+    <Compile Remove="Servicelager\**" />
+    <EmbeddedResource Remove="Models\**" />
+    <EmbeddedResource Remove="Servicelager\**" />
+    <None Remove="Models\**" />
+    <None Remove="Servicelager\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Models\Models.csproj" />
+    <ProjectReference Include="Servicelager\Servicelager.csproj" />
   </ItemGroup>
 
 </Project>
